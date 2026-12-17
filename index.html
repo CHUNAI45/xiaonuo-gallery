@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从小诺角色创作室的 AI 肖像中找灵感，浏览原创人物设定，复制面部提示词，分享喜欢的角色。">
+<meta name="theme-color" content="#faf9fd">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>小诺角色分享馆</title>
+<link href="icon.svg" rel="icon"><link href="style.css" rel="stylesheet">
+<script src="gallery.js" defer></script>
+</head><body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.6 12.7C-1.5 7 5 0 10.5 5.4L12 7l1.5-1.6C19 0 25.5 7 20.4 12.7Z"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2"/><path d="m15 15 6 6"/></symbol>
+<symbol id="die" viewBox="0 0 24 24"><g transform="rotate(-15 12 12)"><rect x="3.3" y="3.3" width="17.4" height="17.4" rx="4"/><path stroke-width="3" d="M8 8h.1M12 12h.1M16 16h.1"/></g></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-5.3.3 5-5a4.3 4.3 0 0 1 6.1 6.1l-4 4m-.5.3-5 5a4.3 4.3 0 0 1-6.1-6.1l4-4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3"/></symbol>
+</svg>
+<header><div class="wrap bar"><a href="./" class="brand"><img src="icon.svg" width="38" height="38" alt="">小诺角色分享馆</a>
+<nav><button id="saved" aria-pressed="false"><svg><use href="#heart"/></svg>收藏夹</button><button id="about">关于</button><a class="button plain" href="https://github.com/CHUNAI45/xiaonuo-studio-releases/releases/latest" target="_blank" rel="noopener"><svg><use href="#download"/></svg>下载小诺</a></nav></div></header>
+<main class="wrap"><div class="headline"><div class="title"><h1>角色图鉴</h1><span id="count" aria-live="polite"></span></div>
+<div class="actions"><label><svg><use href="#find"/></svg><input type="search" id="query" placeholder="搜索角色、职业、五官…" aria-label="搜索角色、职业或面部特征"></label>
+<button id="random" class="primary" disabled><svg><use href="#die"/></svg>随机遇见</button></div></div>
+<div class="filters"><div id="categories" role="group" aria-label="题材"></div><span>AI 生成肖像 · 虚构人物</span></div>
+<div id="series" hidden><button data-show="all" aria-pressed="true">全部</button><button data-show="works">馆主作品</button><button data-show="samples">示例角色</button></div><section id="grid" aria-label="角色列表"></section>
+<div id="empty" role="status">正在读取角色…</div>
+<noscript>浏览图鉴需要开启 JavaScript。</noscript>
+<footer>小诺角色创作室 · CHUNAI45 <a href="studio.html">馆主管理</a><a href="https://github.com/CHUNAI45/xiaonuo-gallery" target="_blank" rel="noopener">GitHub</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="name"><div class="panel">
+<button class="cross" aria-label="关闭"><svg><use href="#close"/></svg></button>
+<div class="portrait"><img id="large" alt=""></div>
+<div class="bio"><div id="meta"></div><h2 id="name"></h2><div id="role"></div><p id="story"></p>
+<h3 id="textTitle">面部提示词</h3><p id="face"></p>
+<div class="tools"><button id="copyFace" class="primary"><svg><use href="#copy"/></svg>复制提示词</button><button class="plain" id="share"><svg><use href="#link"/></svg>分享链接</button><button class="plain" id="like" aria-label="收藏角色"><svg><use href="#heart"/></svg></button></div>
+<div id="feedback" role="status"></div><textarea id="manual" aria-label="请手动复制" hidden readonly></textarea>
+<div class="steps"><button id="prev">上一位</button><span id="position"></span><button id="next">下一位</button></div>
+</div></div></dialog>
+<dialog id="info" aria-labelledby="aboutTitle"><button class="cross" aria-label="关闭"><svg><use href="#close"/></svg></button>
+<img src="icon.svg" width="52" height="52" alt=""><h2 id="aboutTitle">小诺角色分享馆</h2>
+<p>这里收录了小诺角色创作室的面部设定和 AI 绘制的肖像。名字、职业和故事是为这些面孔创作的虚构设定。绘图模型对五官的呈现会有差异。</p>
+<p>点开一张脸，复制面部提示词，再给它换一套服装，或写一段新的故事。分享链接会直接打开这位角色。</p>
+<p>由 CHUNAI45 维护。收藏只保存在当前浏览器，不会改变公开内容。</p>
+<a class="button primary" href="https://github.com/CHUNAI45/xiaonuo-studio-releases/releases/latest" target="_blank" rel="noopener">下载小诺 Windows 版</a></dialog>
+</body></html>
