@@ -20,15 +20,53 @@ function favoriteButton(btn,c){
   btn.setAttribute('aria-pressed',chosen);
   btn.setAttribute('aria-label',(chosen?'取消收藏':'收藏')+c.name);
 }
+const feature=document.querySelector('.feature');
+let coverStart=0, picks=[];
+function showcase(){
+  if(!picks.length)return;
+  const entries=Array.from({length:Math.min(picks.length,3)},(_,i)=>picks[(coverStart+i)%picks.length]);
+  const c=entries[0];
+  $('coverName').textContent=c.name;
+  $('coverJob').textContent=c.role||c.category;
+  $('coverLine').textContent=c.story||c.manuscript||c.face;
+  $('pickLabel').textContent=c.manuscript?'馆主新作':'角色手记';
+  $('read').href='#'+c.id;
+  $('turn').hidden=picks.length<2;
+  $('prints').replaceChildren(...entries.map((role,i)=>{
+    const a=el('a','snapshot'),img=el('img');
+    a.href='#'+role.id;if(role.manuscript)img.className='full';img.src=role.image;img.alt='';
+    a.setAttribute('aria-label','查看'+role.name+'的手稿');
+    a.append(img,el('span','',role.name));
+    return a;
+  }));
+}
+$('turn').onclick=()=>{
+  coverStart=(coverStart+(picks.length<=3?1:3))%picks.length;
+
+  showcase();
+};
+function writeSheet(c){
+  const box=$('face');box.replaceChildren();
+  if(c.manuscript||!c.face.includes('：'))box.textContent=c.manuscript||c.face;
+  else for(const line of c.face.split('；')){
+    const i=line.indexOf('：'),row=el('div','entry');
+    if(i>0)row.append(el('b','',line.slice(0,i)),el('span','',line.slice(i+1)));
+    else row.textContent=line;
+    box.append(row);
+  }
+  box.scrollTop=0;
+}
 function card(c,index){
   const item=el('article'), btn=el('a','card'), box=el('span','picture'), img=el('img');
+  item.dataset.tag=c.category;
   btn.href='#'+c.id;
-  img.alt=c.name+'的 AI 肖像';img.src=c.image;
+  img.alt=c.name+'的 AI 肖像';if(c.manuscript)img.className='full';img.src=c.image;
   if(index>=8)img.loading='lazy';
   box.append(img);
   const caption=el('span','caption');
   caption.append(el('b','',c.name),el('small','',[c.gender,c.age?c.age+' 岁':''].filter(Boolean).join(' · ')));
-  const sub=el('span','sub');sub.append(el('i','',c.category),c.role?'  ·  '+c.role:'');
+  const sub=el('span','sub');
+  sub.append(el('i','',c.category),el('span','',c.role));
   btn.append(box,caption,sub);
   const star=el('button','fav');
   star.id='save-'+c.id;
@@ -45,6 +83,8 @@ function render(){
   visible=all.filter(c=>(series==='all'||(series==='works')===!!c.manuscript)&&(!onlySaved||saved.has(c.id))&&(category==='全部'||category===c.category)&&keys.every(k=>[c.name,c.category,c.role,c.story,c.gender,c.age,c.face,c.manuscript||''].join(' ').toLowerCase().includes(k)));
   $('count').textContent=visible.length;
   $('saved').setAttribute('aria-pressed',onlySaved);
+  $('home').setAttribute('aria-pressed',!onlySaved);
+  feature.hidden=onlySaved||!picks.length;
   $('random').disabled=!visible.length;
   document.querySelector('h1').textContent=onlySaved?'我的收藏':'角色图鉴';
   for(const x of $('categories').children)x.setAttribute('aria-pressed',x.textContent===category);
@@ -67,7 +107,8 @@ function setRole(id,replace=false){
   $('meta').textContent=[c.manuscript?'馆主作品':'示例角色',c.category,c.gender,c.age?c.age+' 岁':''].filter(Boolean).join(' / ');
   for(const key of ['name','role','story','face'])$(key).textContent=c[key];
   $('textTitle').textContent=c.manuscript?'角色手稿':'面部提示词';
-  $('face').textContent=c.manuscript||c.face;
+  $('sign').textContent=c.name;
+  writeSheet(c);
   $('copyFace').lastChild.textContent=c.manuscript?'复制手稿':'复制提示词';
   $('large').classList.toggle('art',!!c.manuscript);
   favoriteButton($('like'),c);
@@ -93,6 +134,7 @@ document.querySelectorAll('dialog').forEach(d=>{
 });
 $('about').onclick=()=>info.showModal();
 $('saved').onclick=()=>{onlySaved=!onlySaved;series='all';category='全部';$('query').value='';render()};
+$('home').onclick=()=>{onlySaved=false;category='全部';series='all';$('query').value='';render();window.scrollTo(0,0)};
 $('query').oninput=render;
 $('random').onclick=()=>{const a=visible.length>1?visible.filter(c=>c!==current):visible;if(a.length)location.hash=a[Math.floor(Math.random()*a.length)].id};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
@@ -114,6 +156,10 @@ async function start(){
     if(!/^[a-zA-Z0-9_-]+$/.test(c.id)||used.has(c.id)||!/^images\/[a-zA-Z0-9_-]+\.(jpg|png|webp)$/.test(c.image))throw Error('card');
     used.add(c.id);
   }
+  const preferred=['xn10','xn09','xn12','xn03','xn06','xn07'];
+  const byId=new Map(all.map(c=>[c.id,c]));
+  picks=[...new Set([...all.filter(c=>c.manuscript),...preferred.map(id=>byId.get(id)).filter(Boolean),...all])];
+  showcase();
   $('series').hidden=!all.some(c=>c.manuscript);
   document.querySelectorAll('[data-show]').forEach(btn=>btn.onclick=()=>{series=btn.dataset.show;render()});
   for(const genre of ['全部',...new Set(all.map(c=>c.category))]){

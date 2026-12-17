@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>馆主发布台 · 小诺角色分享馆</title>
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<link href="icon.svg" rel="icon"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script></head>
-<body><header><div class="bar wrap"><a href="./" class="brand"><img src="icon.svg" width="36" height="36" alt="">小诺角色分享馆</a><a href="./">返回图鉴</a></div></header>
+<link href="icon.svg?v=2" rel="icon"><link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="studio.css?v=2"><script defer src="studio.js"></script></head>
+<body class="manage"><header><div class="bar wrap"><a href="./" class="brand"><img src="icon.svg?v=2" width="36" height="36" alt="">小诺角色分享馆</a><a href="./">返回图鉴</a></div></header>
 <main class="wrap"><div class="headline"><h1>馆主发布台</h1><span>仅 CHUNAI45 有发布权限</span></div>
 <div class="editor">
 <section id="fields"><h2>角色资料</h2>
@@ -18,8 +18,8 @@
 <div class="row"><button id="review" class="primary">预览发布内容</button><button id="remove" hidden>下架角色</button></div>
 <p id="error" role="alert"></p>
 </section>
-<aside><section class="preview">
-<div id="photo"><img id="portrait" alt="作品预览" hidden><span id="placeholder">上传角色图，在这里预览</span></div>
+<aside><section class="preview"><div class="previewTitle">手稿预览</div>
+<div id="photo"><img id="portrait" alt="作品预览" hidden><label for="upload" id="placeholder">选择角色图片</label></div>
 <div class="pad"><small id="meta"></small><h2 id="name">未命名角色</h2><p id="intro"></p><h3 id="kind">角色手稿</h3><p id="text"></p></div>
 </section></aside></div>
 <dialog id="confirm"><h2 id="mode">确认发布</h2>
